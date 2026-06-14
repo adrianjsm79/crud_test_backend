@@ -1,5 +1,10 @@
 const sequelize = require('../config/db');
 const Empresa = require('./empresa.model');
+const Empleado = require('./empleado.model');
+
+// Definir asociaciones
+Empresa.hasMany(Empleado, { foreignKey: 'empresaId', as: 'empleados' });
+Empleado.belongsTo(Empresa, { foreignKey: 'empresaId', as: 'empresa' });
 
 const connectAndSync = async () => {
   try {
@@ -12,4 +17,4 @@ const connectAndSync = async () => {
   }
 };
 
-module.exports = { sequelize, Empresa, connectAndSync };
+module.exports = { sequelize, Empresa, Empleado, connectAndSync };
